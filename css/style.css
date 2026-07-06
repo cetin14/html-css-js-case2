@@ -2,7 +2,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
 :root {
-  /* Renk Paleti (Colors.png referansı) */
+  /* Renk Paleti  */
   --primary-color: #28CB8B;
   --secondary-color: #263238;
   --info-color: #2194F3;
@@ -16,6 +16,9 @@
 
   /* Font Ailesi */
   --font-main: 'Inter', sans-serif;
+
+  /* Gölgeler (4px, #ABBED1 %40 opaklık) */
+  --shadow-card: 0 4px 12px rgba(171, 189, 209, 0.4);
 }
 
 /* Temel Sıfırlamalar (Reset) */
@@ -120,5 +123,286 @@ h1 {
   h1 {
     font-size: 40px; /* Başlığı mobilde küçültelim */
     line-height: 48px;
+  }
+}
+
+/* Ortak Yardımcı Sınıflar */
+.text-center {
+  text-align: center;
+}
+
+.section-subtitle {
+  font-size: 16px;
+  color: var(--neutral-grey);
+  margin-top: 8px;
+  margin-bottom: 40px;
+}
+
+h2 {
+  font-size: 36px;
+  font-weight: 600;
+  color: var(--neutral-d-grey);
+  line-height: 44px;
+}
+
+/* ==========================================
+   Müşteriler Bölümü Stilleri
+   ========================================== */
+.clients-section {
+  padding: 40px 0;
+  background-color: var(--neutral-white);
+}
+
+.clients-logos-wrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap; /* Mobilde alt alta geçebilsinler diye */
+  gap: 20px;
+}
+
+.client-logo-box img {
+  height: 50px;
+  filter: grayscale(100%); /* Tasarımdaki gibi logoları gri ton yapıyoruz */
+  opacity: 0.6;
+  transition: all 0.3s ease;
+}
+
+.client-logo-box img:hover {
+  filter: grayscale(0%); /* Üzerine gelince kendi rengine dönsün */
+  opacity: 1;
+}
+
+/* ==========================================
+   Kartlar (Features) Bölümü Stilleri
+   ========================================== */
+.features-section {
+  padding: 60px 0;
+  background-color: var(--neutral-white);
+}
+
+/* Kartları yan yana 3 sütun dizmek için Grid kullanıyoruz */
+.features-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 100px;
+  margin-top: 20px;
+}
+
+.feature-card {
+  background-color: var(--neutral-white);
+  padding: 30px 20px;
+  border-radius: 8px;
+  box-shadow: var(--shadow-card); /* Tasarım sisteminden gölgeyi çektik */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Kartların üzerine gelince hafif yukarı kalkma efekti */
+.feature-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 24px rgba(171, 189, 209, 0.6);
+}
+
+.feature-icon-container {
+  margin-bottom: 16px;
+  display: inline-block;
+  padding: 12px;
+  background-color: #E8F5E9; /* Açık yeşil arka plan (Tint 5 gibi) */
+  border-radius: 8px;
+}
+
+.feature-card h3 {
+  font-size: 28px;
+  color: var(--neutral-d-grey);
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+
+.feature-card p {
+  font-size: 14px;
+  color: var(--neutral-grey);
+  line-height: 20px;
+}
+
+/* ==========================================
+   Responsive Düzenlemeler (Mobil Uyumluluk)
+   ========================================== */
+@media (max-width: 992px) {
+  /* Tablet ve geniş ekran mobillerde kartlar 2 veya 1 sütuna düşsün */
+  .features-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .features-cards-grid {
+    grid-template-columns: 1fr; /* Mobilde tamamen alt alta */
+  }
+  
+  .clients-logos-wrapper {
+    justify-content: center;
+    gap: 30px;
+  }
+  
+  h2 {
+    font-size: 28px;
+    line-height: 36px;
+  }
+}
+
+/* ==========================================
+   Detay Bölümü (Pixelgrade) Stilleri
+   ========================================== */
+.details-section {
+  padding: 60px 0;
+  background-color: var(--neutral-white);
+}
+
+/* Flexbox ile görseli ve metni yan yana hizalıyoruz */
+.details-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 60px; /* Görsel ile metin arasındaki boşluk */
+}
+
+.details-image {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.details-image img {
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.details-text {
+  flex: 1.2; /* Metin alanına görsel alanından biraz daha fazla genişlik veriyoruz */
+}
+
+.details-text h2 {
+  font-size: 36px;
+  font-weight: 600;
+  color: var(--neutral-d-grey);
+  line-height: 44px;
+  margin-bottom: 16px;
+  text-align: left; /* Genel text-center sınıfından etkilenmesin diye sola yaslıyoruz */
+}
+
+.details-text p {
+  font-size: 14px;
+  color: var(--neutral-grey);
+  line-height: 22px;
+  margin-bottom: 32px;
+}
+
+/* ==========================================
+   Responsive (Mobil) Düzenlemesi
+   ========================================== */
+@media (max-width: 768px) {
+  .details-wrapper {
+    flex-direction: column; /* Mobilde görsel üstte, metin altta olacak şekilde dikey hizala */
+    gap: 30px;
+    text-align: center;
+  }
+  
+  .details-text h2 {
+    text-align: center; /* Mobilde başlığı ortala */
+    font-size: 28px;
+    line-height: 36px;
+  }
+}
+
+/* ==========================================
+   İstatistik Bölümü Stilleri
+   ========================================== */
+.stats-section {
+  padding: 60px 0;
+  background-color: var(--neutral-silver); /* Tasarımdaki gri arka plan */
+}
+
+.stats-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+/* Sol Taraf (Başlık Alanı) */
+.stats-text {
+  flex: 1;
+}
+
+.stats-text h2 {
+  text-align: left; /* Genel ayarlardan etkilenmemesi için sola yasladık */
+  font-size: 36px;
+  line-height: 44px;
+}
+
+.stats-text h2 span {
+  color: var(--primary-color); /* Yeşil "business reinvent itself" metni */
+}
+
+.stats-text p {
+  color: var(--neutral-grey);
+  margin-top: 8px;
+}
+
+/* Sağ Taraf (Grid Sayılar Alanı) */
+.stats-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* 2 Sütun */
+  row-gap: 40px; /* Satırlar arası boşluk */
+  column-gap: 30px; /* Sütunlar arası boşluk */
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 16px; /* İkon ile sayı arasındaki boşluk */
+}
+
+.stat-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stat-info h3 {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--neutral-d-grey);
+  margin-bottom: 4px;
+}
+
+.stat-info p {
+  font-size: 16px;
+  color: var(--neutral-grey);
+}
+
+/* ==========================================
+   Responsive (Mobil) Düzenlemesi
+   ========================================== */
+@media (max-width: 768px) {
+  .stats-container {
+    flex-direction: column; /* Mobilde yazılar üstte, sayılar altta */
+    text-align: center;
+  }
+  
+  .stats-text h2 {
+    text-align: center; /* Başlığı mobilde ortala */
+  }
+  
+  .stats-grid {
+    grid-template-columns: 1fr; /* Mobilde sayılar tam alt alta gelsin (1 sütun) */
+    width: 100%;
+    margin-top: 30px;
+  }
+  
+  .stat-item {
+    justify-content: center; /* Elemanları ortala */
   }
 }

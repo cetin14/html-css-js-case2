@@ -93,6 +93,262 @@ heroSlides.forEach((slide) => {
   sliderWrapper.innerHTML += slideHTML;
 });
 
+// ==========================================
+// MÜŞTERİ LOGOLARI BÖLÜMÜ (Our Clients)
+// ==========================================
+
+// 1. Logo verilerini dizi içinde tutuyoruz
+const clientLogos = [
+  { id: 1, logoUrl: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/poke-ball.png" },
+  { id: 2, logoUrl: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/great-ball.png" },
+  { id: 3, logoUrl: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/ultra-ball.png" },
+  { id: 4, logoUrl: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/master-ball.png" },
+  { id: 5, logoUrl: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/safari-ball.png" },
+  { id: 6, logoUrl: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/net-ball.png" },
+  { id: 7, logoUrl: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/beast-ball.png" }
+];
+
+const clientsWrapper = document.getElementById('clients-wrapper');
+
+// Diziyi dönerek logoları HTML'e ekliyoruz
+clientLogos.forEach(logo => {
+  clientsWrapper.innerHTML += `
+    <div class="client-logo-box">
+      <img src="${logo.logoUrl}" alt="Client Logo ${logo.id}">
+    </div>
+  `;
+});
+
+
+// ==========================================
+// TOPLULUK KARTLARI BÖLÜMÜ (Features)
+// ==========================================
+
+// 2. 3 adet kartın bilgisini nesneler (object) halinde dizide tutuyoruz
+const communityFeatures = [
+  {
+    id: 1,
+    title: "Membership Organisations",
+    description: "Our membership management software provides full automation of membership renewals and payments.",
+    // Basit bir insan/üye ikonu simgesi 
+    iconSvg: `
+    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#28CB8B" stroke-width="2">
+
+    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+    <circle cx="9" cy="7" r="4"></circle>
+    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+
+    </svg>`
+  },
+  {
+    id: 2,
+    title: "National Associations",
+    description: "Our membership management software provides full automation of membership renewals and payments.",
+    // Bina/Organizasyon ikonu simgesi
+    iconSvg: `
+    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#28CB8B" stroke-width="2">
+
+    <rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect>
+    <line x1="9" y1="22" x2="9" y2="16"></line>
+    <line x1="15" y1="22" x2="15" y2="16"></line>
+    <line x1="9" y1="16" x2="15" y2="16"></line>
+    
+    </svg>`
+  },
+  {
+    id: 3,
+    title: "Clubs And Groups",
+    description: "Our membership management software provides full automation of membership renewals and payments.",
+    // El sıkışma/Topluluk ikonu simgesi
+    iconSvg: `
+    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#28CB8B" stroke-width="2">
+    
+    <path d="M17 11h1a3 3 0 0 1 0 6h-1"></path>
+    <path d="M9 12v5a2 2 0 0 0 2 2h3a2 2 0 0 0 2-2v-5"></path>
+    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+    
+    </svg>`
+  }
+];
+
+const featuresWrapper = document.getElementById('features-wrapper');
+
+// Döngüyle kartları DOM'a basıyoruz
+communityFeatures.forEach(feature => {
+  featuresWrapper.innerHTML += `
+    <div class="feature-card">
+      <div class="feature-icon-container">
+        ${feature.iconSvg}
+      </div>
+      <h3>${feature.title}</h3>
+      <p>${feature.description}</p>
+    </div>
+  `;
+});
+
+// ==========================================
+// DETAY BÖLÜMÜ (Pixelgrade Tanıtımı)
+// ==========================================
+
+// 1. Bölümün içerik verilerini bir JavaScript objesinde tutuyoruz
+const pixelgradeData = {
+  title: "The unseen of spending three years at Pixelgrade",
+  description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed sit amet justo ipsum. Sed accumsan quam vitae est varius fringilla. Pellentesque placerat vestibulum lorem sed porta. Nullam mattis tristique iaculis. Nullam sollicitudin arcu id lorem sodales, id malesuada quam tempor. Vivamus pellentesque erat sem, sed maximus nisl sodales vel.",
+  buttonText: "Learn More",
+  // Tasarımdaki karakter/bilgisayar görselini simgelemesi için geçici bir görsel adresi
+  imageSrc: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/substitute-doll.png" 
+};
+
+// 2. HTML'deki taşıyıcı elemanı (wrapper) ID ile yakalıyoruz
+const pixelgradeWrapper = document.getElementById('pixelgrade-wrapper');
+
+// 3. Objedeki verileri kullanarak HTML şablonumuzu oluşturuyoruz ve içeriğe enjekte ediyoruz
+pixelgradeWrapper.innerHTML = `
+  <div class="details-image">
+    <img src="${pixelgradeData.imageSrc}" alt="Pixelgrade Illustration">
+  </div>
+  <div class="details-text">
+    <h2>${pixelgradeData.title}</h2>
+    <p>${pixelgradeData.description}</p>
+    <button class="btn-primary">${pixelgradeData.buttonText}</button>
+  </div>
+`;
+
+// ==========================================
+// İSTATİSTİKLER BÖLÜMÜ VE SAYAÇ ANİMASYONU
+// ==========================================
+
+// 1. Veri Dizisini Oluşturuyoruz
+const statisticsData = [
+  {
+    id: 1,
+    count: 2245341,
+    label: "Members",
+    iconSvg: `
+    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#4CAF50" stroke-width="2">
+    
+    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+    <circle cx="9" cy="7" r="4"></circle>
+    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+    
+    </svg>`
+  },
+  {
+    id: 2,
+    count: 46328,
+    label: "Clubs",
+    iconSvg: `
+    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#4CAF50" stroke-width="2">
+    
+    <path d="M17 11h1a3 3 0 0 1 0 6h-1"></path>
+    <path d="M9 12v5a2 2 0 0 0 2 2h3a2 2 0 0 0 2-2v-5"></path>
+    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+    
+    </svg>`
+  },
+  {
+    id: 3,
+    count: 828867,
+    label: "Event Bookings",
+    iconSvg: `
+    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#4CAF50" stroke-width="2">
+    
+    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+    <line x1="16" y1="2" x2="16" y2="6"></line>
+    <line x1="8" y1="2" x2="8" y2="6"></line>
+    <line x1="3" y1="10" x2="21" y2="10"></line>
+    
+    </svg>`
+  },
+  {
+    id: 4,
+    count: 1926436,
+    label: "Payments",
+    iconSvg: `
+    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#4CAF50" stroke-width="2">
+    
+    <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
+    <line x1="1" y1="10" x2="23" y2="10"></line>
+    
+    </svg>`
+  }
+];
+
+// 2. HTML'deki taşıyıcıyı seç ve verileri DOM'a bas
+const statsWrapper = document.getElementById('stats-wrapper');
+
+statisticsData.forEach(stat => {
+  statsWrapper.innerHTML += `
+    <div class="stat-item">
+      <div class="stat-icon">${stat.iconSvg}</div>
+      <div class="stat-info">
+        <!-- Başlangıç noktası 0, ulaşılacak hedef data-target içinde -->
+        <h3 class="stat-number" data-target="${stat.count}">0</h3>
+        <p>${stat.label}</p>
+      </div>
+    </div>
+  `;
+});
+
+// 3. Animasyonu Başlatan Fonksiyon
+function startCounters() {
+  // DOM'a az önce eklediğimiz tüm h3 elemanlarını buluyoruz (Array benzeri bir NodeList döner)
+  const counters = document.querySelectorAll('.stat-number');
+  const duration = 2000; // 5000 milisaniye = 5 saniye
+
+  counters.forEach(counter => {
+    // String olan data-target değerini matematiksel işleme sokmak için '+' işaretiyle Number'a çeviriyoruz
+    const target = +counter.getAttribute('data-target'); 
+    
+    // Tarayıcının o anki iç saati (animasyonun başladığı an)
+    const startTime = performance.now(); 
+
+    // Her karede (frame) çalışacak döngü fonksiyonumuz
+    function updateCounter(currentTime) {
+      // Ne kadar süre geçti?
+      const elapsedTime = currentTime - startTime;
+      
+      // Sürecin yüzde kaçındayız? (0 ile 1 arasında bir değer üretir. 5 saniye dolunca 1 olur)
+      const progress = Math.min(elapsedTime / duration, 1); 
+
+      // Hedef sayı ile ilerleme yüzdesini çarp (örn: %50'deysek hedefin yarısı)
+      const currentCount = Math.floor(progress * target);
+
+      // DOM'daki sayıyı güncelle ve virgüllü formatta (örn: 2,245,341) yazdır
+      counter.innerText = currentCount.toLocaleString('en-US');
+
+      // Eğer 5 saniye (1.0) henüz dolmadıysa bir sonraki tarayıcı karesinde (frame) tekrar çalıştır
+      if (progress < 1) {
+        requestAnimationFrame(updateCounter);
+      } else {
+        // Tamamlandığında hedefin tam sayısını ekrana basarak bitir
+        counter.innerText = target.toLocaleString('en-US');
+      }
+    }
+
+    // Animasyonu tetikle
+    requestAnimationFrame(updateCounter);
+  });
+}
+
+// 4. Bölümün Ekranda Görünmesini İzleme (Intersection Observer)
+const statsSection = document.getElementById('stats-section');
+
+// Kullanıcı ekranda o alanı görünce tetiklenecek kural
+const observer = new IntersectionObserver((entries, observerInstance) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      startCounters(); // Sayacı başlat
+      observerInstance.disconnect(); // Animasyon bir kere çalışsın diye izlemeyi bırak
+    }
+  });
+}, { threshold: 0.5 }); // Bölümün en az %50'si ekrana girince çalıştır
+
+// İzleyiciyi stats bölümüne bağla
+observer.observe(statsSection);
+
 // 4. İçerikler Eklendikten Sonra Swiper.js'i Başlatmak
 const swiper = new Swiper(".mySwiper", {
   pagination: {
