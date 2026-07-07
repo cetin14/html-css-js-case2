@@ -406,3 +406,114 @@ h2 {
     justify-content: center; /* Elemanları ortala */
   }
 }
+
+/* ==========================================
+   Müşteri Yorumu (Testimonial) Stilleri
+   ========================================== */
+.testimonial-section {
+  padding: 40px 0; /* Üstten ve alttan boşluk */
+  background-color: var(--neutral-silver); /* Açık gri arka plan */
+}
+
+.testimonial-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 60px; /* Görsel ile metin arasındaki mesafe */
+}
+
+/* Sol taraftaki büyük kare resim alanı */
+.testimonial-image {
+  flex: 0 0 320px; /* Genişliği 320px'e sabitledik, esnemesini engelledik */
+  background-color: #17202A; /* Tasarımdaki siyah-lacivert arka planı taklit ediyoruz */
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  box-shadow: var(--shadow-card);
+}
+
+.testimonial-image img {
+  width: 100%;
+  filter: brightness(0) invert(1); /* Siyah logoyu beyaza çevirmek için ufak bir CSS hilesi */
+}
+
+/* Sağ taraftaki metin ve logo alanı */
+.testimonial-content {
+  flex: 1; /* Kalan boşluğu kaplasın */
+}
+
+.quote-text {
+  font-size: 16px;
+  color: var(--neutral-grey);
+  margin-bottom: 16px;
+  line-height: 24px;
+  font-weight: 500;
+}
+
+.quote-author {
+  font-size: 20px;
+  color: var(--primary-color); /* Yeşil isim */
+  margin-bottom: 8px;
+}
+
+.quote-role {
+  font-size: 16px;
+  color: var(--neutral-l-grey);
+  margin-bottom: 32px;
+}
+
+/* Alt kısımdaki logolar ve linkin yan yana dizilişi */
+.testimonial-footer {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  flex-wrap: wrap; /* Sığmazsa alt satıra insin */
+}
+
+.partner-logos {
+  display: flex;
+  gap: 20px;
+}
+
+.testimonial-partner-logo {
+  height: 60px;
+  filter: grayscale(100%);
+  opacity: 0.6;
+}
+
+.meet-all-link {
+  color: var(--primary-color);
+  text-decoration: none;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: color 0.3s;
+}
+
+.meet-all-link:hover {
+  color: #43A046; /* Üzerine gelince biraz daha koyu yeşil (Shade 1) */
+}
+
+/* ==========================================
+   Responsive (Mobil) Düzenlemesi
+   ========================================== */
+@media (max-width: 992px) {
+  .testimonial-wrapper {
+    flex-direction: column; /* Mobilde görsel üstte, yorum altta */
+    text-align: center;
+  }
+  
+  .testimonial-image {
+    flex: auto;
+    width: 100%;
+    max-width: 400px;
+  }
+  
+  .testimonial-footer {
+    justify-content: center; /* Alt kısmı ortala */
+    flex-direction: column; /* Logolar ve link üst üste gelsin */
+    gap: 20px;
+  }
+}

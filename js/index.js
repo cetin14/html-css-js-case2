@@ -132,7 +132,14 @@ const communityFeatures = [
     description: "Our membership management software provides full automation of membership renewals and payments.",
     // Basit bir insan/üye ikonu simgesi 
     iconSvg: `
-    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#28CB8B" stroke-width="2">
+    <svg
+    
+    width="48" 
+    height="48" 
+    viewBox="0 0 24 24" 
+    fill="none" 
+    stroke="#28CB8B" 
+    stroke-width="2">
 
     <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
     <circle cx="9" cy="7" r="4"></circle>
@@ -147,7 +154,14 @@ const communityFeatures = [
     description: "Our membership management software provides full automation of membership renewals and payments.",
     // Bina/Organizasyon ikonu simgesi
     iconSvg: `
-    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#28CB8B" stroke-width="2">
+    <svg 
+    
+    width="48" 
+    height="48" 
+    viewBox="0 0 24 24" 
+    fill="none" 
+    stroke="#28CB8B" 
+    stroke-width="2">
 
     <rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect>
     <line x1="9" y1="22" x2="9" y2="16"></line>
@@ -162,7 +176,14 @@ const communityFeatures = [
     description: "Our membership management software provides full automation of membership renewals and payments.",
     // El sıkışma/Topluluk ikonu simgesi
     iconSvg: `
-    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#28CB8B" stroke-width="2">
+    <svg 
+    
+    width="48" 
+    height="48" 
+    viewBox="0 0 24 24" 
+    fill="none" 
+    stroke="#28CB8B" 
+    stroke-width="2">
     
     <path d="M17 11h1a3 3 0 0 1 0 6h-1"></path>
     <path d="M9 12v5a2 2 0 0 0 2 2h3a2 2 0 0 0 2-2v-5"></path>
@@ -226,7 +247,14 @@ const statisticsData = [
     count: 2245341,
     label: "Members",
     iconSvg: `
-    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#4CAF50" stroke-width="2">
+    <svg 
+    
+    width="32" 
+    height="32" 
+    viewBox="0 0 24 24" 
+    fill="none" 
+    stroke="#4CAF50" 
+    stroke-width="2">
     
     <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
     <circle cx="9" cy="7" r="4"></circle>
@@ -240,7 +268,14 @@ const statisticsData = [
     count: 46328,
     label: "Clubs",
     iconSvg: `
-    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#4CAF50" stroke-width="2">
+    <svg 
+    
+    width="32" 
+    height="32" 
+    viewBox="0 0 24 24" 
+    fill="none" 
+    stroke="#4CAF50" 
+    stroke-width="2">
     
     <path d="M17 11h1a3 3 0 0 1 0 6h-1"></path>
     <path d="M9 12v5a2 2 0 0 0 2 2h3a2 2 0 0 0 2-2v-5"></path>
@@ -253,7 +288,14 @@ const statisticsData = [
     count: 828867,
     label: "Event Bookings",
     iconSvg: `
-    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#4CAF50" stroke-width="2">
+    <svg 
+    
+    width="32" 
+    height="32" 
+    viewBox="0 0 24 24" 
+    fill="none" 
+    stroke="#4CAF50" 
+    stroke-width="2">
     
     <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
     <line x1="16" y1="2" x2="16" y2="6"></line>
@@ -267,7 +309,14 @@ const statisticsData = [
     count: 1926436,
     label: "Payments",
     iconSvg: `
-    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#4CAF50" stroke-width="2">
+    <svg 
+    
+    width="32" 
+    height="32" 
+    viewBox="0 0 24 24" 
+    fill="none" 
+    stroke="#4CAF50" 
+    stroke-width="2">
     
     <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
     <line x1="1" y1="10" x2="23" y2="10"></line>
@@ -348,6 +397,72 @@ const observer = new IntersectionObserver((entries, observerInstance) => {
 
 // İzleyiciyi stats bölümüne bağla
 observer.observe(statsSection);
+
+// ==========================================
+// İKİNCİ DETAY BÖLÜMÜ (Footer Design)
+// ==========================================
+
+const footerDesignData = {
+  title: "How to design your site footer like we did",
+  description: "Donec a eros justo. Fusce egestas tristique ultrices. Nam tempor, augue nec tincidunt molestie, massa nunc varius arcu, at scelerisque elit erat a magna. Donec quis erat at libero dictum accumsan. Sed cursus ut urna ac vehicula. Pellentesque condimentum lorem vel.",
+  buttonText: "Learn More",
+  // Telefon/Login görseli için geçici bir ikon
+  imageSrc: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/rotom-catalog.png" 
+};
+
+const footerDesignWrapper = document.getElementById('footer-design-wrapper');
+
+// Tasarım aynı olduğu için Pixelgrade bölümündeki HTML şablonunun aynısını kullanıyoruz
+footerDesignWrapper.innerHTML = `
+  <div class="details-image">
+    <img src="${footerDesignData.imageSrc}" alt="Mobile App Illustration">
+  </div>
+  <div class="details-text">
+    <h2>${footerDesignData.title}</h2>
+    <p>${footerDesignData.description}</p>
+    <button class="btn-primary">${footerDesignData.buttonText}</button>
+  </div>
+`;
+
+// ==========================================
+// MÜŞTERİ YORUMU BÖLÜMÜ (Testimonial)
+// ==========================================
+
+const testimonialData = {
+  quote: "Maecenas dignissim justo eget nulla rutrum molestie. Maecenas lobortis sem dui, vel rutrum risus tincidunt ullamcorper. Proin eu enim metus. Vivamus sed libero ornare, tristique quam in, gravida enim. Nullam et est id lorem. Mauris tristique lobortis dolor eu scelerisque.",
+  author: "Tim Smith",
+  role: "British Dragon Boat Racing Association",
+  // Sol taraftaki büyük Tesla logolu görsel için örnek link
+  mainImage: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Tesla_logo.png/400px-Tesla_logo.png"
+};
+
+const testimonialWrapper = document.getElementById('testimonial-wrapper');
+
+// Daha önce 2. adımda oluşturduğumuz 'clientLogos' dizisini kullanarak
+// müşteri yorumunun altındaki küçük logoların HTML'ini string olarak hazırlıyoruz.
+let partnerLogosHTML = '';
+clientLogos.forEach(logo => {
+  partnerLogosHTML += `<img src="${logo.logoUrl}" alt="Partner Logo" class="testimonial-partner-logo">`;
+});
+
+// Hazırladığımız HTML şablonunu DOM'a basıyoruz
+testimonialWrapper.innerHTML = `
+  <div class="testimonial-image">
+    <img src="${testimonialData.mainImage}" alt="Tesla Logo">
+  </div>
+  <div class="testimonial-content">
+    <p class="quote-text">${testimonialData.quote}</p>
+    <h4 class="quote-author">${testimonialData.author}</h4>
+    <p class="quote-role">${testimonialData.role}</p>
+    
+    <div class="testimonial-footer">
+      <div class="partner-logos">
+        ${partnerLogosHTML}
+      </div>
+      <a href="#" class="meet-all-link">Meet all customers <span>&rarr;</span></a>
+    </div>
+  </div>
+`;
 
 // 4. İçerikler Eklendikten Sonra Swiper.js'i Başlatmak
 const swiper = new Swiper(".mySwiper", {
