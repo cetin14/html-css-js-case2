@@ -13,6 +13,34 @@
 </head>
 <body>
 
+  <!-- Navbar / Header -->
+  <header class="header">
+    <div class="container navbar">
+      <!-- Sol Taraf: Logo -->
+      <div class="logo">
+        <svg width="30" height="20" viewBox="0 0 24 24" fill="none" stroke="#28CB8B" stroke-width="3"><path d="M12 2L2 22h20L12 2z"></path></svg>
+        <span class="logo-text">Nexcent</span>
+      </div>
+      
+      <!-- Orta ve Sağ: Linkler ve Buton -->
+      <nav class="nav-links" id="nav-links">
+        <a href="#" class="active">Home</a>
+        <a href="#">Features</a>
+        <a href="#">Community</a>
+        <a href="#">Blog</a>
+        <a href="#">Pricing</a>
+        <button class="btn-primary nav-btn">Register Now &rarr;</button>
+      </nav>
+
+      <!-- Mobil Hamburger Menü İkonu -->
+      <div class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </header>
+
   <!-- Hero Section Başlangıcı -->
   <section class="hero-section">
     <!-- Swiper Ana Taşıyıcı -->
@@ -73,6 +101,74 @@
   <section class="testimonial-section">
     <div class="container testimonial-wrapper" id="testimonial-wrapper"></div>
   </section>
+
+  <section class="blog-section">
+    <div class="container text-center">
+      <h2>Caring is the new marketing</h2>
+      <p class="section-subtitle blog-subtitle">
+        The Nexcent blog is the best place to read about the latest membership insights, trends and more. See who's joining the community, read about how our community are increasing their membership income and lot's more.
+      </p>
+      
+      <div class="blog-grid" id="blog-wrapper"></div>
+    </div>
+  </section>
+
+  <!-- Aksiyon Çağrısı (CTA) -->
+  <section class="cta-section text-center">
+    <h2>Pellentesque suscipit<br>fringilla libero eu.</h2>
+    <button class="btn-primary">Get a Demo &rarr;</button>
+  </section>
+
+  <!-- Footer (Alt Bilgi) -->
+  <footer class="footer">
+    <div class="container footer-container">
+      
+      <!-- Sol Sütun: Logo ve Telif -->
+      <div class="footer-brand">
+        <div class="logo footer-logo">
+          <svg width="30" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M12 2L2 22h20L12 2z"></path></svg>
+          <span class="logo-text text-white">Nexcent</span>
+        </div>
+        <p>Copyright © 2026 Nexcent ltd.<br>All rights reserved</p>
+        <div class="social-icons">
+          <!-- Sosyal Medya İkonları (Örnek) -->
+          <div class="social-circle">in</div>
+          <div class="social-circle">tw</div>
+          <div class="social-circle">yt</div>
+        </div>
+      </div>
+      
+      <!-- Sağ Sütunlar: Linkler ve Bülten -->
+      <div class="footer-links">
+        <div class="link-column">
+          <h4>Company</h4>
+          <a href="#">About us</a>
+          <a href="#">Blog</a>
+          <a href="#">Contact us</a>
+          <a href="#">Pricing</a>
+          <a href="#">Testimonials</a>
+        </div>
+        <div class="link-column">
+          <h4>Support</h4>
+          <a href="#">Help center</a>
+          <a href="#">Terms of service</a>
+          <a href="#">Legal</a>
+          <a href="#">Privacy policy</a>
+          <a href="#">Status</a>
+        </div>
+        <div class="link-column newsletter">
+          <h4>Stay up to date</h4>
+          <div class="email-input-wrapper">
+            <input type="email" placeholder="Your email address">
+            <button type="submit" class="send-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+  </footer>
 
   <!-- Swiper.js JS -->
   <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>

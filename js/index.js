@@ -6,7 +6,6 @@ const heroSlides = [
     titleHighlight: "from 8 years",
     description: "Where to grow your business as a photographer: site or social media?a",
     buttonText: "Register",
-    // Not: Şimdilik örnek bir görsel linki koyuyoruz, kendi projende yerel resim yollarını (örn: 'img/hero-1.png') verebilirsin.
     imageSrc: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/master-ball.png",
     layout: "pic-right" 
   },
@@ -404,7 +403,7 @@ observer.observe(statsSection);
 
 const footerDesignData = {
   title: "How to design your site footer like we did",
-  description: "Donec a eros justo. Fusce egestas tristique ultrices. Nam tempor, augue nec tincidunt molestie, massa nunc varius arcu, at scelerisque elit erat a magna. Donec quis erat at libero dictum accumsan. Sed cursus ut urna ac vehicula. Pellentesque condimentum lorem vel.",
+  description: "Donec a eros justo. Fusce egestas tristique ultrices. Nam tempor, augue nec tincidunt molestie, massa nunc varius arcu, at scelerisque elit erat a magna. Donec quis erat at libero ultrices mollis. In hac habitasse platea dictumst. Vivamus vehicula leo dui, at porta nisi facilisis finibus. In euismod augue vitae nisi ultricies, non aliquet urna tincidunt. Integer in nisi eget nulla commodo faucibus efficitur quis massa. Praesent felis est, finibus et nisi ac, hendrerit venenatis libero. Donec consectetur faucibus ipsum id gravida.",
   buttonText: "Learn More",
   // Telefon/Login görseli için geçici bir ikon
   imageSrc: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/rotom-catalog.png" 
@@ -429,7 +428,7 @@ footerDesignWrapper.innerHTML = `
 // ==========================================
 
 const testimonialData = {
-  quote: "Maecenas dignissim justo eget nulla rutrum molestie. Maecenas lobortis sem dui, vel rutrum risus tincidunt ullamcorper. Proin eu enim metus. Vivamus sed libero ornare, tristique quam in, gravida enim. Nullam et est id lorem. Mauris tristique lobortis dolor eu scelerisque.",
+  quote: "Maecenas dignissim justo eget nulla rutrum molestie. Maecenas lobortis sem dui, vel rutrum risus tincidunt ullamcorper. Proin eu enim metus. Vivamus sed libero ornare, tristique quam in, gravida enim. Nullam ut molestie arcu, at hendrerit elit. Morbi laoreet elit at ligula molestie, nec molestie mi blandit. Suspendisse cursus tellus sed augue ultrices, quis tristique nulla sodales. Suspendisse eget lorem eu turpis vestibulum pretium. Suspendisse potenti. Quisque malesuada enim sapien, vitae placerat ante feugiat eget. Quisque vulputate odio neque, eget efficitur libero condimentum id. Curabitur id nibh id sem dignissim finibus ac sit amet magna.",
   author: "Tim Smith",
   role: "British Dragon Boat Racing Association",
   // Sol taraftaki büyük Tesla logolu görsel için örnek link
@@ -438,7 +437,7 @@ const testimonialData = {
 
 const testimonialWrapper = document.getElementById('testimonial-wrapper');
 
-// Daha önce 2. adımda oluşturduğumuz 'clientLogos' dizisini kullanarak
+// Daha önceki 'clientLogos' dizisini kullanarak
 // müşteri yorumunun altındaki küçük logoların HTML'ini string olarak hazırlıyoruz.
 let partnerLogosHTML = '';
 clientLogos.forEach(logo => {
@@ -464,7 +463,65 @@ testimonialWrapper.innerHTML = `
   </div>
 `;
 
-// 4. İçerikler Eklendikten Sonra Swiper.js'i Başlatmak
+// ==========================================
+// BLOG BÖLÜMÜ (Caring is the new marketing)
+// ==========================================
+
+const blogPosts = [
+  {
+    id: 1,
+    title: "Creating Streamlined Safeguarding Processes with OneRen",
+    linkText: "Readmore",
+    imageSrc: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/potion.png"
+  },
+  {
+    id: 2,
+    title: "What are your safeguarding responsibilities and how can you manage them?",
+    linkText: "Readmore",
+    imageSrc: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/super-potion.png"
+  },
+  {
+    id: 3,
+    title: "Revamping the Membership Model with Triathlon Australia",
+    linkText: "Readmore",
+    imageSrc: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/hyper-potion.png"
+  }
+];
+
+const blogWrapper = document.getElementById('blog-wrapper');
+
+blogPosts.forEach(post => {
+  blogWrapper.innerHTML += `
+    <div class="blog-card">
+      <img src="${post.imageSrc}" alt="Blog Image ${post.id}" class="blog-image">
+      <div class="blog-content">
+        <h3>${post.title}</h3>
+        <a href="#" class="readmore-link">${post.linkText} <span>&rarr;</span></a>
+      </div>
+    </div>
+  `;
+});
+
+// ==========================================
+// MOBİL MENÜ (HAMBURGER) İŞLEMLERİ
+// ==========================================
+
+// 1. İlgili HTML elementlerini DOM üzerinden seçiyoruz
+const hamburgerBtn = document.getElementById('hamburger');
+const navLinks = document.getElementById('nav-links');
+
+// 2. Hamburger ikonuna 'click' (tıklama) olayı (event) ekliyoruz
+hamburgerBtn.addEventListener('click', () => {
+  // toggle() metodu: Eğer elementte 'active' sınıfı yoksa ekler, varsa siler.
+  // Bu sayede CSS'teki '.nav-links.active { display: flex; }' kuralı tetiklenir.
+  navLinks.classList.toggle('active');
+});
+
+// ==========================================
+// SWIPER.JS BAŞLATMA KISMI
+// ==========================================
+
+// İçerikler Eklendikten Sonra Swiper.js'i Başlatmak
 const swiper = new Swiper(".mySwiper", {
   pagination: {
     el: ".swiper-pagination",

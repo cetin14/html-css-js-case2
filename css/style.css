@@ -517,3 +517,315 @@ h2 {
     gap: 20px;
   }
 }
+
+/* ==========================================
+   Blog Bölümü Stilleri
+   ========================================== */
+.blog-section {
+  padding: 60px 0 100px 0; /* Alttan biraz daha fazla boşluk bırakıyoruz çünkü kartlar taşacak */
+  background-color: var(--neutral-white);
+}
+
+.blog-subtitle {
+  max-width: 600px;
+  margin: 8px auto 40px auto; /* Ortalamak için auto kullanıyoruz */
+}
+
+/* 3'lü Grid Yapısı */
+.blog-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+/* Kartın Taşıyıcısı (Referans Noktası) */
+.blog-card {
+  position: relative; /* İçindeki absolute elemanlar burayı referans alacak */
+  display: flex;
+  justify-content: center; /* İçindeki metin kutusunu yatayda ortalamak için */
+  margin-bottom: 40px; /* Taşan kutu için alt kısımda boşluk bırakıyoruz */
+}
+
+.blog-image {
+  width: 100%;
+  height: 250px;
+  object-fit: cover; /* Resmin bozulmadan alanı kaplaması için */
+  border-radius: 8px;
+  background-color: var(--neutral-silver); /* Resim yüklenene kadar gri görünsün */
+}
+
+/* Resmin Üzerine Binen Metin Kutusu */
+.blog-content {
+  position: absolute; /* .blog-card'a göre özgürce hareket edebilir */
+  bottom: -30px; /* Kartın en altından 30px daha aşağı sarkmasını sağlar */
+  background-color: var(--neutral-silver); /* Tasarımdaki gibi gri ton */
+  width: 85%; /* Resimden biraz daha dar olacak */
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: var(--shadow-card);
+  text-align: center;
+}
+
+.blog-content h3 {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--neutral-d-grey);
+  margin-bottom: 16px;
+  line-height: 26px;
+}
+
+.readmore-link {
+  color: var(--primary-color);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: color 0.3s ease;
+}
+
+.readmore-link:hover {
+  color: #43A046;
+}
+
+/* ==========================================
+   Responsive (Mobil) Düzenlemesi
+   ========================================== */
+@media (max-width: 992px) {
+  .blog-grid {
+    grid-template-columns: repeat(2, 1fr); /* Tablette 2 sütun */
+  }
+}
+
+@media (max-width: 768px) {
+  .blog-grid {
+    grid-template-columns: 1fr; /* Mobilde tek sütun */
+  }
+}
+
+/* ==========================================
+   Header & Navbar Stilleri
+   ========================================== */
+.header {
+  background-color: var(--neutral-silver); /* Hero alanı ile uyumlu arka plan */
+  padding: 20px 0;
+  position: sticky; /* Sayfa kaydırıldıkça üstte kalması için */
+  top: 0;
+  z-index: 1000; /* Diğer her şeyin üstünde görünmesi için */
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--secondary-color);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--neutral-d-grey);
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover, .nav-links a.active {
+  color: var(--primary-color);
+}
+
+.nav-btn {
+  padding: 10px 20px;
+}
+
+/* Mobil Hamburger Menü İkonu (Varsayılan olarak gizli) */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.hamburger span {
+  width: 25px;
+  height: 3px;
+  background-color: var(--neutral-d-grey);
+  border-radius: 3px;
+}
+
+/* ==========================================
+   CTA Bölümü (Pellentesque suscipit)
+   ========================================== */
+.cta-section {
+  padding: 80px 0;
+  background-color: var(--neutral-silver);
+}
+
+.cta-section h2 {
+  font-size: 50px;
+  line-height: 60px;
+  margin-bottom: 30px;
+}
+
+/* ==========================================
+   Footer (Alt Bilgi) Stilleri
+   ========================================== */
+.footer {
+  background-color: var(--secondary-color);
+  color: var(--neutral-silver);
+  padding: 60px 0;
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+  flex-wrap: wrap; /* Mobilde alta inebilsin */
+}
+
+.footer-brand {
+  flex: 1;
+  min-width: 250px;
+}
+
+.logo-text.text-white {
+  color: #fff;
+}
+
+.footer-brand p {
+  margin: 20px 0;
+  color: #F5F7FA;
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+.social-icons {
+  display: flex;
+  gap: 15px;
+}
+
+.social-circle {
+  width: 32px;
+  height: 32px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.social-circle:hover {
+  background-color: var(--primary-color);
+}
+
+.footer-links {
+  flex: 2;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+.link-column h4 {
+  color: #fff;
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+.link-column a {
+  display: block;
+  color: #F5F7FA;
+  opacity: 0.8;
+  text-decoration: none;
+  margin-bottom: 12px;
+  font-size: 14px;
+  transition: opacity 0.3s;
+}
+
+.link-column a:hover {
+  opacity: 1;
+}
+
+/* E-posta Abonelik Kutusu */
+.email-input-wrapper {
+  display: flex;
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  overflow: hidden;
+  width: 250px;
+}
+
+.email-input-wrapper input {
+  background: transparent;
+  border: none;
+  padding: 12px 16px;
+  color: #fff;
+  width: 100%;
+  outline: none;
+}
+
+.email-input-wrapper input::placeholder {
+  color: #F5F7FA;
+  opacity: 0.7;
+}
+
+.send-btn {
+  background: transparent;
+  border: none;
+  padding: 0 15px;
+  cursor: pointer;
+}
+
+/* ==========================================
+   Responsive (Mobil) Düzenlemeler
+   ========================================== */
+@media (max-width: 992px) {
+  .cta-section h2 {
+    font-size: 36px;
+    line-height: 46px;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Hamburger Menü Görünür Olsun */
+  .hamburger {
+    display: flex;
+  }
+  
+  /* Linkleri gizleyip mobil menü tasarımına geçiriyoruz */
+  .nav-links {
+    display: none; /* JS ile active class'ı eklenince flex olacak */
+    flex-direction: column;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    width: 100%;
+    background-color: var(--neutral-silver);
+    padding: 20px 0;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  }
+
+  /* JavaScript ile eklenecek 'active' class'ı */
+  .nav-links.active {
+    display: flex;
+  }
+  
+  .footer-container {
+    flex-direction: column;
+  }
+}
